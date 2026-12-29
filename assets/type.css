@@ -1,0 +1,163 @@
+/* Tab roles are installed after the reader initializes. Until then, keep every text readable with system fonts. */
+@font-face {
+  font-family: SuZhongSong;
+  src: url(suzhong-song.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: SuZhongSerif;
+  src: url(suzhong-serif.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+.main .reading {
+  --reading-song: SuZhongSong, 'Songti SC', STSong, SimSun, serif;
+  --latin: SuZhongSerif, Georgia, 'Times New Roman', var(--reading-song);
+}
+.main .reading article[role="tabpanel"] [lang='zh-CN'] p,
+.main .reading .parallel[open] [lang='zh-CN'] p {
+  font-family: var(--reading-song);
+  font-weight: 400;
+  line-height: 1.94;
+  letter-spacing: .018em;
+}
+.main .reading article[role="tabpanel"] [lang='en'] :is(p,h3),
+.main .reading .parallel[open] [lang='en'] :is(p,h3) {
+  font-family: var(--latin);
+  font-kerning: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.main .reading [lang='en'] p {
+  line-height: 1.68;
+}
+
+
+/* 本地设计实验 */
+.main .opening{position:relative;display:grid;align-items:center;margin-top:clamp(16px,3vw,56px);margin-bottom:clamp(50px,7vw,100px)}
+.main .opening .jacket{display:flex;flex-direction:column;align-items:flex-start;z-index:1}
+.main .opening .lines h1{font:400 clamp(44px,5.6vw,92px)/1.25 var(--kai);letter-spacing:.055em;margin:28px 0 7px;white-space:nowrap}
+.main .lines .roman{font:italic 17px/1.45 Georgia,serif;letter-spacing:.015em}
+.main .lines p{font:400 clamp(18px,1.52vw,25px)/1.9 var(--kai);margin:38px 0}
+.main .doors{display:flex;align-items:center;gap:22px}
+.main .doors a{display:flex;align-items:center;gap:.45em;font:16px/1.4 var(--ui);min-height:48px}
+.main .doors a:first-child{padding:0 20px;background:#103e34;color:#fffaf0;border-radius:4px 14px 4px 4px}
+.main .opening .window{position:relative;min-width:0;padding-bottom:60px}
+.main .opening .glimpse{display:block;position:relative;overflow:hidden;height:clamp(440px,40vw,620px)}
+.main .opening .glimpse img{display:block;width:100%;height:100%;object-fit:cover}
+.main .opening .window figcaption,.main .opening .switcher,.main .opening .sample{position:absolute;height:55px;display:flex;align-items:center;bottom:0;margin:0;padding:0;top:auto;width:auto}
+.main .opening .window figcaption{font:23px/1.3 var(--kai);left:0}
+.main .window figcaption em{font:italic 18px Georgia;color:var(--metal);margin-right:12px}
+.main .opening .switcher{right:0;left:auto;gap:7px;justify-content:flex-end}
+.main .opening .sample{left:38%}
+.main .sample button{display:inline-flex;align-items:center;gap:8px;font:15px var(--ui);color:inherit;min-height:44px}
+.main .sample button i{display:grid;place-items:center;border:1px solid currentColor;width:31px;height:31px;border-radius:50%}
+.main .sample button i:before{content:'▶';font:12px Arial}
+.main .sample button.on i:before{content:'Ⅱ'}
+.main .window .demo-info{position:absolute;top:100%;left:10%;font-size:14px}
+.main .chapter-layout .atlas{padding:0;border:none;background:none;box-shadow:none}
+.main .chapter-layout .atlas .zoom{border-radius:8px;box-shadow:0 9px 22px -12px #172f2b66}
+.main .chapter-layout .listen{margin-inline:0}
+.main .chapter-layout .player{border-radius:6px 21px 6px 6px;box-shadow:0 10px 24px -16px #113e33b0}
+.main .chapter-layout .headline .overline i{font:italic 30px Georgia;color:#975f32}
+.main .chapter-layout .atlas figcaption{font-family:var(--ui);letter-spacing:.025em}
+.main .chapter-layout .lead{font-family:var(--kai);line-height:1.75}
+.main .chapter-layout .track-title strong{font:20px/1.45 var(--kai)}
+.main .chapter-layout .player .play{box-shadow:0 0 0 5px #fff3cc18}
+.main .reading article[role=tabpanel] [lang=wuu] p{letter-spacing:.028em;line-height:1.94}
+.main .catalogue:not(.compact) .scenes li:nth-child(n) figure{border-radius:5px}
+.main .catalogue:not(.compact) .scenes li:nth-child(n) figure img{border-radius:0}
+@media(min-width:761px) and (max-width:1000px){
+.main .doors{gap:12px}.main .doors a{font-size:14px}.main .doors a:first-child{padding:0 12px}
+.main .window .sample small{display:none}.main .opening .switcher{gap:0}
+.main .opening .window figcaption{font-size:19px}}
+@media(max-width:760px){
+.main .opening{display:flex;align-items:stretch;flex-direction:column;gap:0}
+.main .opening .jacket{display:contents}
+.main .opening .lines h1{font-size:clamp(38px,11vw,56px);margin:6px 0}
+.main .lines .roman,.main .lines p{display:none}
+.main .opening .glimpse{height:clamp(240px,80vw,420px)}
+.main .opening .window{padding-bottom:54px}
+.main .opening .window figcaption{font-size:18px}
+.main .opening .window figcaption em{font-size:15px;margin-right:6px}
+.main .opening .sample{left:36%}
+.main .opening .switcher{gap:0}
+.main .opening .sample button{gap:5px;font-size:14px}
+.main .opening .sample small{display:none}
+.main .doors{order:3;gap:10px;margin-top:8px}
+.main .doors a{flex:auto;justify-content:center;min-height:48px}
+.main .doors a:last-child{border:1px solid #aeb8a9;border-radius:4px}
+.main .opening .demo-info{background:#fffcf5;z-index:3;top:auto;bottom:55px;left:8px}
+.main .chapter-layout .headline h1{font-size:clamp(24px,8.5vw,36px)}
+.main .chapter-layout .headline .overline i{font-size:24px}
+.main .chapter-layout .lead{font-size:18px}
+.main .chapter-layout .atlas .zoom img{max-height:min(67vw,34svh)}
+.main .chapter-layout .atlas figcaption{font-size:13px}
+}
+@media(max-width:385px){.main .opening .switcher [data-step]{display:none}.main .opening .sample{left:43%}.main .doors a{font-size:15px}.main .doors a:first-child{padding:0 12px}}
+
+.main .opening{border:none;padding:0}
+
+.main{--ui:system-ui,sans-serif;--metal:#96613a}
+.main .opening{grid-template-columns:37% 63%}
+.main .opening .jacket{padding:0 0 52px}
+.main .opening .glimpse{border-radius:5px 15% 5px 5px/5px 24% 5px 5px;box-shadow:0 16px 27px -19px #1e341a60}
+.main .opening .window:before{content:'';position:absolute;top:-9px;right:-9px;bottom:80px;width:51%;border:1px solid #af9967;border-width:1px 1px 0 0;border-top-right-radius:30% 25%;pointer-events:none}
+.main .opening .lines .overline{color:#955536;letter-spacing:.21em;font-size:15px}
+.main .opening .lines h1{color:#113f36}
+.main .opening .lines .roman{color:#735736}
+.main .opening .lines p{padding-left:17px;border-left:1px solid #bcaa84;color:#395242}
+.main .chapter-layout .atlas .zoom{border-top-right-radius:clamp(28px,5vw,74px)}
+.main .chapter-layout .headline h1{color:#124838;letter-spacing:.05em}
+.main .catalogue:not(.compact) .scenes li:nth-child(n) figure{border-radius:3px 30px 3px 3px}
+.main .catalogue:not(.compact) .scenes li:nth-child(n) figure img{border-radius:inherit}
+@media(min-width:761px) and (max-width:980px){.main .opening{grid-template-columns:40% 60%}.main .opening .lines h1{font-size:5.7vw}}
+@media(max-width:760px){
+.main .opening{margin-top:20px;margin-bottom:44px}
+.main .opening .lines{margin:0 0 17px}
+.main .opening .lines h1{font-size:clamp(39px,11.8vw,60px);margin:5px 0;letter-spacing:.085em}
+.main .opening .lines .roman{display:block;font-size:14px;letter-spacing:.05em}
+.main .opening .lines .overline{font-size:12px;letter-spacing:.17em}
+.main .opening .glimpse{border-radius:3px 52px 3px 3px}
+.main .opening .window:before{right:-6px;top:-6px;border-radius:0 58px 0 0}
+.main .opening .glimpse img{object-position:38% center}
+.main .opening .switcher [data-step]{display:none}
+.main .opening .sample{left:41%}
+.main .chapter-layout .atlas .zoom{border-radius:4px 30px 4px 4px}
+}
+
+.main .opening .sample button.on{color:#8f4324}
+.main .opening .demo-info{max-width:90%}
+.main .chapter-layout .atlas[data-no-photo="16"] figure:first-child .zoom img{width:100%;object-fit:cover;object-position:50% 57%}
+.main .compare a[href*=wm21_archive] img{object-fit:contain;max-height:300px}
+.main .radio .record{border-radius:3px 44px 3px 3px}
+.main .radio .program li [aria-current]{background:#103e34;color:#fffaf0;border-left:3px solid #ab7945}
+@media(min-width:861px){.main .chapter-layout .lead{font-size:clamp(19px,1.52vw,24px);max-width:25em}
+.main .chapter-layout .player{margin-top:7px}}
+@media(max-width:365px){.main .opening .switcher button{width:33px}.main .opening .sample button{font-size:13px}.main .opening .sample button i{width:25px;height:25px}.main .opening .window figcaption{font-size:16px}}
+@media(max-height:500px) and (orientation:landscape) and (min-width:540px) and (max-width:860px){
+.main .chapter-layout.upright,.main .chapter-layout:not(.upright){
+  display:grid;grid-template-columns:minmax(0,46fr) minmax(0,51fr);gap:0 3%;
+  grid-template-areas:'heading heading' 'album player' 'album lead' 'text text';
+  grid-template-rows:auto auto 1fr auto;align-items:start
+}
+.main .chapter-layout>*{min-width:0;max-width:100%}
+.main .chapter-layout .atlas[data-no-photo="16"] figure:first-child .zoom img{object-fit:contain}
+.main .chapter-layout .texts{grid-row:4;grid-column:1/-1}
+.main .chapter-layout .listen .player{margin-top:0}
+.main .chapter-layout .headline{grid-column:1/-1;grid-row:1}
+.main .chapter-layout .atlas{grid-column:1;grid-row:2/4}
+.main .chapter-layout .listen{grid-column:2;grid-row:2}
+.main .chapter-layout .lead{grid-column:2;grid-row:3}
+.main .chapter-layout .atlas .zoom img{max-height:43svh}
+}
+
+
+.main .opening .lost .glimpse{background:#e7ebe3;display:grid;place-items:center}
+.main .opening .lost .glimpse:after{content:'图片暂时无法显示，点此打开景点';font:16px/1.5 var(--ui)}
+.main .radio .program button[aria-current] span{color:#fffaf0}
+.main .chapter-layout .atlas .strip{padding-bottom:9px}
+@media(max-width:860px){.main .chapter-layout .listen{margin-top:9px}}
+@media(min-width:761px) and (max-width:960px){.main .opening .glimpse img{object-position:30% center}}
